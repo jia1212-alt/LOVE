@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我們的四年時光數據 ♥</title>
+
+    <style>
+        :root {
+            --background: #fff8fa;
+            --white: #ffffff;
+            --pink: #e48196;
+            --dark-pink: #c86499;
+            --light-pink: #f8e4e8;
+            --text: #493d40;
+            --gray: #94878b;
+            --gold: #c4a16a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 12% 12%, #ffffff 0, transparent 30%),
+                radial-gradient(circle at 88% 88%, #f8e4e8 0, transparent 38%),
+                var(--background);
+            overflow-x: hidden;
+            cursor: pointer;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            color: rgba(220, 130, 149, 0.16);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatHeart 11s linear infinite;
+        }
+
+        .heart.one { left: 10%; font-size: 20px; }
+        .heart.two { left: 30%; font-size: 16px; animation-delay: 3.5s; }
+        .heart.three { left: 72%; font-size: 26px; animation-delay: 1.5s; }
+        .heart.four { left: 88%; font-size: 18px; animation-delay: 5.5s; }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+        }
+
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 16px;
+            animation: popHeart 0.9s ease-out forwards;
+        }
+
+        @keyframes popHeart {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 720px;
+            margin: 20px auto;
+            padding: 40px 28px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 28px;
+            border: 1px solid rgba(228, 129, 150, 0.25);
+            box-shadow: 0 20px 60px rgba(228, 129, 150, 0.12);
+            cursor: default;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header-tag {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3.5px;
+            margin-bottom: 10px;
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 1.85rem;
+            color: var(--text);
+            letter-spacing: 2px;
+        }
+
+        .header-subtitle {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .date-badge {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: #fff8fa;
+            border: 1px solid rgba(196, 161, 106, 0.45);
+            color: var(--dark-pink);
+            font-size: 0.8rem;
+            font-weight: 500;
+            animation: pulseBadge 2.5s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(228, 129, 150, 0.25); }
+            50% { box-shadow: 0 0 0 6px rgba(228, 129, 150, 0); }
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            color: var(--dark-pink);
+            margin: 34px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(228, 129, 150, 0.35);
+        }
+
+                .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 16px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #ffffff, #fff9fb);
+            border: 1px solid rgba(196, 161, 106, 0.35);
+            box-shadow: 0 6px 18px rgba(228, 129, 150, 0.07);
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+            transform: skewX(-20deg);
+            animation: shimmerSweep 4.5s infinite;
+        }
+
+        .stat-card:nth-child(2)::after { animation-delay: 0.6s; }
+        .stat-card:nth-child(3)::after { animation-delay: 1.2s; }
+        .stat-card:nth-child(4)::after { animation-delay: 1.8s; }
+
+        @keyframes shimmerSweep {
+            0%, 60% { left: -120%; }
+            100% { left: 160%; }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--pink);
+            box-shadow: 0 12px 24px rgba(228, 129, 150, 0.18);
+        }
+
+        .stat-icon {
+            font-size: 1.65rem;
+            margin-bottom: 8px;
+            display: inline-block;
+            animation: iconFloat 2.8s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .stat-number {
+            font-size: 1.65rem;
+            font-weight: bold;
+            color: var(--dark-pink);
+            line-height: 1.2;
+        }
+
+        .stat-unit {
+            font-size: 0.88rem;
+            font-weight: normal;
+            color: var(--pink);
+            margin-left: 3px;
+        }
+
+        .stat-label {
+            margin-top: 8px;
+            font-size: 0.84rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .stat-sub {
+            margin-top: 4px;
+            font-size: 0.76rem;
+            color: var(--gray);
+        }
+
+        .highlight-box {
+            margin-top: 16px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: #fff8fa;
+            border: 1px solid rgba(228, 129, 150, 0.28);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(228, 129, 150, 0.12);
+        }
+
+        .highlight-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .highlight-key {
+            color: #6e5f63;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .highlight-val {
+            font-weight: bold;
+            color: var(--dark-pink);
+            text-align: right;
+        }
+
+        .ratio-card {
+            padding: 20px;
+            border-radius: 20px;
+            background: var(--white);
+            border: 1px solid rgba(196, 161, 106, 0.35);
+            box-shadow: 0 6px 18px rgba(228, 129, 150, 0.06);
+        }
+
+        .ratio-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.86rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .ratio-b { color: var(--dark-pink); }
+        .ratio-a { color: var(--pink); }
+
+        .ratio-bar {
+            width: 100%;
+            height: 14px;
+            border-radius: 10px;
+            background: var(--light-pink);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .ratio-fill-b {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--dark-pink), #d87aa8);
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ratio-fill-a {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f095a8, var(--pink));
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ratio-note {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        .keyword-hint {
+            font-size: 0.78rem;
+            color: var(--pink);
+            font-weight: normal;
+            margin-left: auto;
+        }
+
+        .keyword-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .keyword-item {
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: var(--white);
+            border: 1px solid rgba(228, 129, 150, 0.25);
+            box-shadow: 0 4px 12px rgba(228, 129, 150, 0.05);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .keyword-item:hover {
+            transform: translateX(4px);
+            border-color: var(--pink);
+            background: #fffcfd;
+        }
+
+        .keyword-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .keyword-word {
+            font-weight: bold;
+            font-size: 0.98rem;
+            color: var(--text);
+        }
+
+        .keyword-count {
+            background: var(--light-pink);
+            color: var(--dark-pink);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: bold;
+        }
+
+        .keyword-desc {
+            font-size: 0.82rem;
+            color: #6e5f63;
+            line-height: 1.5;
+        }
+
+        .keyword-secret {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 1px dashed transparent;
+            font-size: 0.84rem;
+            color: var(--dark-pink);
+            font-weight: 500;
+            transition: all 0.35s ease;
+        }
+
+        .keyword-item.open .keyword-secret {
+            max-height: 80px;
+            opacity: 1;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top-color: rgba(228, 129, 150, 0.3);
+        }
+
+        .footer {
+            margin-top: 34px;
+            padding-top: 22px;
+            border-top: 1px dashed rgba(228, 129, 150, 0.35);
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6e5f63;
+            line-height: 1.8;
+        }
+
+        .footer strong {
+            color: var(--dark-pink);
+        }
+
+        .tip-toast {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 28px 18px; margin: 10px auto; }
+            .header-title { font-size: 1.55rem; }
+            .stats-grid { gap: 10px; }
+            .stat-number { font-size: 1.4rem; }
+            .highlight-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .highlight-val { text-align: left; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="heart one">♥</div>
+    <div class="heart two">♥</div>
+    <div class="heart three">♥</div>
+    <div class="heart four">♥</div>
+
+    <div class="container">
+        <div class="header reveal active">
+            <div class="header-tag">OUR 4 YEARS LINE ARCHIVE</div>
+            <h1 class="header-title">屬於我們的四年愛情數據 ✨</h1>
+            <div class="header-subtitle">把訊息與通話，變成看得見的想念</div>
+            <div class="date-badge">📅 2022.09.15 ～ 2026 四周年紀念</div>
+        </div>
+
+        <h2 class="section-title reveal">📊 時光總覽</h2>
+        <div class="stats-grid reveal">
+            <div class="stat-card">
+                <div class="stat-icon">🗓️</div>
+                <div class="stat-number"><span class="counter" data-target="1461">0</span><span class="stat-unit">天</span></div>
+                <div class="stat-label">一起走過的四個年頭</div>
+                <div class="stat-sub">記錄檔橫跨 995 個日常</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📞</div>
+                <div class="stat-number"><span class="counter" data-target="238">0</span><span class="stat-unit">小時</span></div>
+                <div class="stat-label">累計通話總時長</div>
+                <div class="stat-sub">共 308 通（約 14,296 分鐘）</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-number"><span class="counter" data-target="25640">0</span><span class="stat-unit">則</span></div>
+                <div class="stat-label">說不完的聊天訊息</div>
+                <div class="stat-sub">平均每天超過 25 則互動</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🖼️</div>
+                <div class="stat-number"><span class="counter" data-target="4570">0</span><span class="stat-unit">次</span></div>
+                <div class="stat-label">照片影片與貼圖傳情</div>
+                <div class="stat-sub">1,150+ 張影像 ＋ 3,420+ 張貼圖</div>
+            </div>
+        </div>
+
+        <h2 class="section-title reveal">🎧 隔著螢幕的陪伴紀錄</h2>
+        <div class="highlight-box reveal">
+            <div class="highlight-item">
+                <span class="highlight-key">🏆 單次最長通話冠軍</span>
+                <span class="highlight-val">14 小時 05 分 49 秒（2024/07/25 颱風天）</span>
+            </div>
+            <div class="highlight-item">
+                <span class="highlight-key">🌙 掛著電話一起入睡（超過 5 小時）</span>
+                <span class="highlight-val">累計 28 個通宵陪伴的夜晚</span>
+            </div>
+            <div class="highlight-item">
+                <span class="highlight-key">⏱️ 平均每通電話時長</span>
+                <span class="highlight-val">46 分 25 秒（隨時都想聽見妳的聲音）</span>
+            </div>
+        </div>
+
+        <h2 class="section-title reveal">💌 雙向奔赴的對話比例</h2>
+        <div class="ratio-card reveal">
+            <div class="ratio-labels">
+                <span class="ratio-b">我（12,180 則 · 47.5%）</span>
+                <span class="ratio-a">小寶貝（13,460 則 · 52.5%）</span>
+            </div>
+            <div class="ratio-bar">
+                <div class="ratio-fill-b" id="bar-b"></div>
+                <div class="ratio-fill-a" id="bar-a"></div>
+            </div>
+            <div class="ratio-note">幾乎 1 : 1 的訊息往來，每一次分享都有另一個人接住 💕</div>
+        </div>
+
+        <h2 class="section-title reveal">
+            <span>🔑 專屬我們的密碼與口頭禪</span>
+            <span class="keyword-hint">👆 點擊卡片看隱藏小語</span>
+        </h2>
+        <div class="keyword-list reveal">
+            <div class="keyword-item" onclick="toggleSecret(this)">
+                <div class="keyword-top">
+                    <span class="keyword-word">🥰 「寶寶 / 寶貝 / 寶」</span>
+                    <span class="keyword-count">出現 1,850+ 次</span>
+                </div>
+                <div class="keyword-desc">妳最愛喊她「小寶貝、小懶貓、小哭包」，她也最愛黏著喊「寶寶」，是對話裡最甜的稱呼。</div>
+                <div class="keyword-secret">💌 隱藏小語：不管過了幾年，妳永遠是我最想寵在手心裡的小寶貝。</div>
+            </div>
+
+            <div class="keyword-item" onclick="toggleSecret(this)">
+                <div class="keyword-top">
+                    <span class="keyword-word">🍚 「吃飯 / 多喝水 / 小心騎車 / 穿外套」</span>
+                    <span class="keyword-count">出現 1,450+ 次</span>
+                </div>
+                <div class="keyword-desc">妳總叮嚀她「水水要多喝、別餓著、慢慢騎」，她則時時刻刻盯著妳「喝奶粉、按時吃藥、別淋雨」。</div>
+                <div class="keyword-secret">💌 隱藏小語：謝謝妳總是把我的健康放在心上，妳也要好好照顧自己才可以呢。</div>
+            </div>
+
+            <div class="keyword-item" onclick="toggleSecret(this)">
+                <div class="keyword-top">
+                    <span class="keyword-word">🚄 「到教室了 / 上車了 / 到家了」</span>
+                    <span class="keyword-count">出現 1,120+ 次</span>
+                </div>
+                <div class="keyword-desc">無論是在台南騎車，還是搭高鐵與火車往返台北、彰化、台南，永遠第一時間報平安。</div>
+                <div class="keyword-secret">💌 隱藏小語：每次看到妳傳「到家了」，是我一整天最安心的時刻。</div>
+            </div>
+
+            <div class="keyword-item" onclick="toggleSecret(this)">
+                <div class="keyword-top">
+                    <span class="keyword-word">☀️ 「早安 / 午安 / 晚安」</span>
+                    <span class="keyword-count">出現 980+ 次</span>
+                </div>
+                <div class="keyword-desc">每天睡前與起床必備的儀式感，簡單的三個問候，卻是遠距離裡最充滿力量的來源。</div>
+                <div class="keyword-secret">💌 隱藏小語：希望很快就能不用隔著螢幕，每天睜開眼直接跟妳說早安。</div>
+            </div>
+
+            <div class="keyword-item" onclick="toggleSecret(this)">
+                <div class="keyword-top">
+                    <span class="keyword-word">🫂 「想你 / 抱抱 / 波波 / 洗香香」</span>
+                    <span class="keyword-count">出現 890+ 次</span>
+                </div>
+                <div class="keyword-desc">見不到面的時候，睡前一定要討抱抱、討波波，洗完澡也要互相報備「變香香了」。</div>
+                <div class="keyword-secret">💌 隱藏小語：每次見面最喜歡把妳緊緊抱在懷裡，充電充到飽！</div>
+            </div>
+
+            <div class="keyword-item" onclick="toggleSecret(this)">
+                <div class="keyword-top">
+                    <span class="keyword-word">❤️ 「愛你 / 我愛你 / 喜歡你」</span>
+                    <span class="keyword-count">出現 360+ 次</span>
+                </div>
+                <div class="keyword-desc">不吝嗇把愛說出口，即使偶爾鬥嘴吵架，最後總能用抱抱與愛意和好。</div>
+                <div class="keyword-secret">💌 隱藏小語：這 360 多次還遠遠不夠，未來的第五、六、七年我還要繼續說給妳聽。</div>
+            </div>
+        </div>
+
+        <div class="footer reveal">
+            每一分鐘的通話、每一句日常問候，<br>
+            都是我們跨越距離、走向彼此的證明。<br>
+            <strong>四周年快樂，我愛妳，一直都是。❤️</strong>
+            <div class="tip-toast">✨ 小驚喜：試著在螢幕上隨意點一點，會有愛心跑出來喔！</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll(".counter");
+            counters.forEach(counter => {
+                const target = +counter.getAttribute("data-target");
+                const duration = 1500;
+                const stepTime = 20;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, stepTime);
+            });
+
+            setTimeout(() => {
+                document.getElementById("bar-b").style.width = "47.5%";
+                document.getElementById("bar-a").style.width = "52.5%";
+            }, 400);
+
+            revealOnScroll();
+        });
+
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll(".reveal");
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 40) {
+                    el.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", revealOnScroll);
+
+        function toggleSecret(card) {
+            card.classList.toggle("open");
+        }
+
+        document.addEventListener("click", (e) => {
+            const hearts = ["❤️", "💖", "💕", "✨", "🥰"];
+            for (let i = 0; i < 6; i++) {
+                const span = document.createElement("span");
+                span.className = "click-heart";
+                span.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                span.style.left = e.clientX + "px";
+                span.style.top = e.clientY + "px";
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 35 + Math.random() * 55;
+                span.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+                span.style.setProperty("--dy", Math.sin(angle) * distance - 20 + "px");
+                document.body.appendChild(span);
+                setTimeout(() => span.remove(), 900);
+            }
+        });
+    </script>
+</body>
+
+</html>
